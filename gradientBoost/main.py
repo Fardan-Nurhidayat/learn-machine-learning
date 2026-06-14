@@ -1,9 +1,10 @@
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
+import joblib
 from sklearn.metrics import mean_absolute_error , mean_squared_error , r2_score
-train = pd.read_csv('train.csv')
+train = pd.read_csv('../train.csv')
 # describe = train.describe(include='all')
 # print(describe)
 
@@ -68,12 +69,12 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 # print("Jumlah data test : ", len(X_test))
 # print("Jumlah data : ", len(df))
 
-LR = LinearRegression().fit(X_train, y_train)
-
-pred_LR = LR.predict(X_test)
-mae_LR = mean_absolute_error(y_test, pred_LR)
-mse_LR = mean_squared_error(y_test, pred_LR)
-r2_LR = r2_score(y_test, pred_LR)
-print("MAE LR : ", mae_LR)
-print("MSE LR : ", mse_LR)
-print("R2 LR : ", r2_LR)
+GBR = GradientBoostingRegressor(random_state=184).fit(X_train, y_train)
+# gbr_pred = GBR.predict(X_test)
+# mae_gbr = mean_absolute_error(y_test, gbr_pred)
+# mse_gbr = mean_squared_error(y_test, gbr_pred)
+# r2_gbr = r2_score(y_test, gbr_pred)
+# print("MAE GBR : ", mae_gbr)
+# print("MSE GBR : ", mse_gbr)
+# print("R2 GBR : ", r2_gbr)
+joblib.dump(GBR, 'gradientBoostingRegressor.pkl')

@@ -5,7 +5,7 @@ import joblib
 app = Flask(__name__)
 
 # Memuat model yang telah disimpan
-joblib_model = joblib.load('gradientBoostingRegressor.pkl')  # Pastikan path file sesuai dengan penyimpanan Anda
+joblib_model = joblib.load('gradientBoost/gradientBoostingRegressor.pkl')  # Pastikan path file sesuai dengan penyimpanan Anda
 
 
 @app.route('/predict', methods=['POST'])
